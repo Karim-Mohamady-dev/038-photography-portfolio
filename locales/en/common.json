@@ -159,7 +159,7 @@
  "notfound": "Page not found",
  "pricing": {
   "cta": "Request a quote",
-  "note": "Prices are confirmed in a written quote before booking.",
+  "note": "Demo pricing \u2014 prices shown are for demonstration and are confirmed in a written quote before booking.",
   "plans": [
    {
     "features": [
@@ -169,7 +169,7 @@
      "Private online gallery"
     ],
     "name": "Portrait",
-    "price": "{{price-portrait}}",
+    "price": "$120",
     "text": "A relaxed session for one person or two, indoors or out."
    },
    {
@@ -180,7 +180,7 @@
      "Print ordering from the gallery"
     ],
     "name": "Wedding",
-    "price": "{{price-wedding}}",
+    "price": "$850",
     "text": "Full day coverage planned around your schedule."
    },
    {
@@ -191,7 +191,7 @@
      "Licensing agreed in writing"
     ],
     "name": "Editorial",
-    "price": "{{price-editorial}}",
+    "price": "$300",
     "text": "Photographs for publications, brands, and campaigns."
    }
   ],
