@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Aperture, ArrowRight, Camera, Check, List, X } from '@phosphor-icons/react'
+import { Aperture, ArrowRight, Check, List, X } from '@phosphor-icons/react'
 import { tr, trArr, trObjArr, type Lang } from './i18n'
 
 type FaqItem = { q: string; a: string }
-type GalleryItem = { title: string; cat: string; date: string }
+type GalleryItem = { title: string; cat: string; date: string; image: string }
 type Plan = { name: string; price: string; text: string; features: string[] }
 
 function Tagline({ text }: { text: string }) {
@@ -32,8 +32,6 @@ function Tagline({ text }: { text: string }) {
     </p>
   )
 }
-
-const tones = ['#e8e0d4', '#d9d2c4', '#c9c0ae', '#e3d9c8', '#d5cfc0', '#cfc4b2']
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('038-lang') === 'ar' ? 'ar' : 'en'))
@@ -108,9 +106,10 @@ export default function App() {
             <p className="caption-2 text-[#777777] mt-6">{t('hero.proof')}</p>
           </div>
           <div className="max-w-6xl mx-auto mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {tones.slice(0, 4).map((c, i) => (
-              <div key={c} className={`rounded-2xl flex items-end p-4 ${i % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square mt-8'}`} style={{ backgroundColor: c }}>
-                <span className="caption-4 bg-white/90 rounded-lg px-3 py-2 flex items-center gap-2"><Camera size={14} /> {gallery[i]?.title ?? ''}</span>
+            {gallery.slice(0, 4).map((g, i) => (
+              <div key={g.title} className={`relative overflow-hidden rounded-2xl flex items-end p-4 ${i % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square mt-8'}`}>
+                <img src={g.image} alt={g.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <span className="caption-4 relative bg-white/90 rounded-lg px-3 py-2">{g.title}</span>
               </div>
             ))}
           </div>
@@ -129,9 +128,9 @@ export default function App() {
             <p className="body-3 text-center mt-12">{t('categories.all')}</p>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
-              {shown.map((g, i) => (
+              {shown.map((g) => (
                 <button key={g.title} onClick={() => setLightbox(g)} className="text-start rounded-2xl border border-[#e3e3e3] overflow-hidden motion-hover hover:shadow-md active:scale-[0.98]">
-                  <div className="h-48 flex items-center justify-center" style={{ backgroundColor: tones[i % tones.length] }}><Camera size={40} className="text-[#181818]/40" /></div>
+                  <div className="h-48 overflow-hidden"><img src={g.image} alt={g.title} loading="lazy" className="h-full w-full object-cover" /></div>
                   <div className="p-6">
                     <div className="flex justify-between gap-4"><span className="caption-4">{g.cat}</span><span className="caption-5 text-[#777777]">{g.date}</span></div>
                     <h3 className="title-1 mt-2">{g.title}</h3>
@@ -217,7 +216,7 @@ export default function App() {
           <div className="bg-white rounded-2xl p-8 max-w-lg w-full" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between items-center"><h3 className="title-1">{lightbox.title}</h3><button onClick={() => setLightbox(null)} aria-label="Close"><X size={20} /></button></div>
             <p className="caption-2 text-[#777777] mt-2">{lightbox.cat} · {lightbox.date}</p>
-            <div className="h-56 rounded-xl mt-6 flex items-center justify-center bg-[#e8e0d4]"><Camera size={48} className="text-[#181818]/40" /></div>
+            <img src={lightbox.image} alt={lightbox.title} loading="lazy" className="h-56 w-full rounded-xl mt-6 object-cover" />
           </div>
         </div>
       )}
